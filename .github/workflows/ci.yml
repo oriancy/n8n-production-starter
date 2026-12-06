@@ -1,0 +1,43 @@
+name: Verify Starter
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-starter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Validate Compose, Caddyfile & Security Invariants
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Run starter verification tests
+        run: node --test scripts/verify-starter.mjs
+
+      - name: Validate Docker Compose syntax
+        env:
+          N8N_DOMAIN: n8n.example.com
+          DB_POSTGRESDB_PASSWORD: ci-placeholder-not-a-secret
+          REDIS_PASSWORD: ci-placeholder-not-a-secret
+          N8N_ENCRYPTION_KEY: ci-placeholder-not-a-secret
+        run: docker compose -f docker-compose.yml config --quiet
