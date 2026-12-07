@@ -56,6 +56,9 @@ test('required starter files exist and no .env* file is tracked or present', asy
     'README.md',
     '.gitignore',
     '.github/workflows/ci.yml',
+    '.github/FUNDING.yml',
+    'SECURITY.md',
+    'CONTRIBUTING.md',
     'scripts/verify-starter.mjs',
   ]) {
     assert.ok(files.includes(required), `Missing required starter file: ${required}`);

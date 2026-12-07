@@ -7,6 +7,10 @@
 
 Hardened, minimal **Docker Compose** starter for self-hosted **n8n** in Queue Mode with **PostgreSQL 17**, **Redis 7**, and **Caddy 2** automatic HTTPS — built to eliminate the three silent failures most tutorials ship (SQLite locks, exposed Docker/UFW ports, and unpinned `:latest` breaks).
 
+> **Need Production Monitoring, Automated R2 Backups &amp; 13 Hardened Workflows?**
+> Upgrade to the **[StackBlueprint Production Kit ($49 one-time)](https://stackblueprint.oriancy.com/go/kit-ep01?s=github-top)** or the **[All-Access Bundle — All 3 Kits ($99 · Save $48)](https://stackblueprint.oriancy.com/go/bundle?s=github-top)** (14-day Polar.sh guarantee, zero recurring fees).
+> Planning your VPS? Size RAM, vCPU &amp; 12-month savings vs Zapier/Make/n8n Cloud in our **[Free n8n Cost &amp; VPS RAM Calculator →](https://stackblueprint.oriancy.com/calculator.html?s=github-top)**
+
 - **Zero exposed database or cache ports** — PostgreSQL 17 and Redis 7 run strictly on an isolated `internal: true` Docker network (immune to Docker's UFW bypass on `5432`/`6379`/`5678`).
 - **Pinned container tags** — `docker.n8n.io/n8nio/n8n:3.4.4`, `postgres:17-alpine`, `redis:7-alpine`, `caddy:2-alpine` (no `:latest`). Includes tested `3.4.4 → 3.4.5` upgrade checklist below.
 - **Hardened container defaults** — non-root users, `read_only: true`, `no-new-privileges:true`, `cap_drop: [ALL]`, memory limits, healthchecks, and JSON log rotation.
@@ -55,8 +59,10 @@ node --test scripts/verify-starter.mjs
 
 ## Free Interactive Tools & Guides
 
-- **12-Month Cost & ROI Calculator** (Self-Hosted n8n vs n8n Cloud, Make.com, Zapier, Clay, Intercom Fin):
-  [stackblueprint.oriancy.com/self-hosted-n8n-cost-calculator-2026.html](https://stackblueprint.oriancy.com/self-hosted-n8n-cost-calculator-2026.html?s=github)
+- **n8n Cost & VPS RAM Calculator** (Size RAM/vCPU/Queue workers & compare Zapier, Make, n8n Cloud vs Self-Hosted VPS):
+  [stackblueprint.oriancy.com/calculator.html](https://stackblueprint.oriancy.com/calculator.html?s=github)
+- **Self-Hosted n8n vs Zapier, Make & n8n Cloud (2026 Comparison)**:
+  [stackblueprint.oriancy.com/n8n-self-hosted-vs-zapier-make.html](https://stackblueprint.oriancy.com/n8n-self-hosted-vs-zapier-make.html?s=github)
 - **Free Browser Security Auditor** for n8n workflows, Docker Compose & Caddyfile (100% client-side, zero upload):
   [stackguard.oriancy.com/n8n-workflow-security-audit.html](https://stackguard.oriancy.com/n8n-workflow-security-audit.html?s=github)
 - **Architecture Deep-Dives**:
