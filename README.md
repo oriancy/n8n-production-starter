@@ -98,8 +98,9 @@ node --test scripts/verify-starter.mjs
 
 ## Watch the 10-Minute Step-by-Step Production Build
 
-<!-- Swap href to https://youtu.be/<EP01_VIDEO_ID> on 09/12 once StackBlueprint EP01 is public -->
-[![Watch the 10-Min Production Build — Self-Host n8n for $6–9/mo (Postgres 17, Caddy Auto-SSL, R2 Backups)](./assets/ep01-walkthrough-thumb.png)](https://stackblueprint.oriancy.com/?s=github-video#kits)
+[![Watch the 10-Min Production Build — Self-Host n8n for $6–9/mo (Postgres 17, Caddy Auto-SSL, R2 Backups)](./assets/ep01-walkthrough-thumb.png)](https://youtu.be/85Q2WB0Wk1I)
+
+**[Watch EP01 on YouTube →](https://youtu.be/85Q2WB0Wk1I)** · **[Get the Complete Production Kit v1.2 ($49) or All-Access Bundle →](https://stackblueprint.oriancy.com/?s=github-video#kits)**
 
 *Covers Ubuntu 24.04 firewall hardening (the Docker/UFW port 5678 trap), PostgreSQL 17 + Redis 7 queue mode, Caddy automatic HTTPS, `age`-encrypted Cloudflare R2 backups, and an air-gapped restore drill that prints `PASS`.*
 
