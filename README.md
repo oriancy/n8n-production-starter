@@ -10,14 +10,14 @@ Hardened, minimal **Docker Compose** starter for self-hosted **n8n** in Queue Mo
 | Tier | Price | What You Get | Action |
 |---|---|---|---|
 | **Free MIT Starter** (This Repo) | **$0** (MIT) | Hardened Compose (`read_only`, `cap_drop: [ALL]`, `internal: true`), Caddy Auto-HTTPS, `3.4.4` pinned + `3.4.5` checklist | `git clone` below |
-| **Production Kit v1.1** (EP01) | **$49** one-time | Everything in Starter + Ubuntu 24.04 hardening, `age`-encrypted Cloudflare R2 backups (`systemd`), air-gapped restore drill (`PASS`/`FAIL`) & **4 ops workflows** | **[Inspect & Get Kit v1.1 ($49) →](https://stackblueprint.oriancy.com/?s=gh-starter#kits)** |
-| **All-Access 3-Kit Bundle** *(Founding -20%)* | ~~$147~~ **$99** → **$79.20** *(first 25 · auto-applied)* | **Save $48** + Founding -20%: EP01 Infra v1.1 + EP02 B2B Enrichment v2 (DLQ + budget cap) + EP03 `pgvector` RAG Support v3 (**13 workflows** w/ Sticky Notes) | **[Get All-Access Bundle ($79.20 Founding) →](https://stackblueprint.oriancy.com/go/bundle?s=gh-starter&discount_code=FOUNDING)** |
+| **Production Kit v1.2** (EP01) | **$49** one-time | Everything in Starter + Ubuntu 24.04 hardening, `age`-encrypted Cloudflare R2 backups (`systemd`), air-gapped restore drill (`PASS`/`FAIL`) & **4 ops workflows** | **[Inspect & Get Kit v1.2 ($49) →](https://stackblueprint.oriancy.com/?s=gh-starter#kits)** |
+| **All-Access 3-Kit Bundle v1.1** *(Founding -20%)* | ~~$147~~ **$99** → **$79.20** *(first 25 · auto-applied)* | **Save $48** + Founding -20%: EP01 Infra v1.2 + EP02 B2B Enrichment v2.1 (DLQ + budget cap) + EP03 `pgvector` RAG Support v3.1 (**13 workflows** w/ Sticky Notes) | **[Get All-Access Bundle v1.1 ($79.20 Founding) →](https://stackblueprint.oriancy.com/go/bundle?s=gh-starter&discount_code=FOUNDING)** |
 
 > **14-day no-questions-asked money-back guarantee** via Polar.sh (Merchant of Record · instant VAT/Sales Tax invoice · instant ZIP download · zero recurring fees).
 > Planning your VPS? Size RAM, vCPU &amp; 12-month savings vs Zapier/Make/n8n Cloud in our **[Free n8n Cost &amp; VPS RAM Calculator →](https://stackblueprint.oriancy.com/calculator.html?s=gh-starter)**
 
 <details>
-<summary><strong>Sample Output Preview — Real Kit v1.1 Deliverables (0 email required: <code>restore-drill.sh PASS</code>, hardened queue Compose &amp; <code>3.4.4 → 3.4.5</code> upgrade checklist)</strong></summary>
+<summary><strong>Sample Output Preview — Real Kit v1.2 Deliverables (0 email required: <code>restore-drill.sh PASS</code>, hardened queue Compose &amp; <code>3.4.4 → 3.4.5</code> upgrade checklist)</strong></summary>
 
 ```bash
 # 1. scripts/03-restore-drill.sh (air-gapped PostgreSQL 17 verification — real CI output)
@@ -31,7 +31,7 @@ PASS n8n workflow JSON, Sticky Notes & connections (13/13 valid)
 ```
 
 ```yaml
-# 2. Hardened queue Compose excerpt (n8n-production-kit-v1/docker-compose.yml — 195 lines)
+# 2. Hardened queue Compose excerpt (n8n-production-kit-v1.2/docker-compose.yml — 207 lines)
 x-hardening: &hardening
   read_only: true
   security_opt: ["no-new-privileges:true"]
@@ -157,19 +157,19 @@ This repository gives you a clean, hardened Docker Compose foundation under the 
 | Capability | Free Starter (This Repo · MIT) | Individual Kits (`$49` one-time) | All-Access Bundle (`$99` · Save `$48`) |
 |---|---|---|---|
 | Hardened Compose (`read_only`, `cap_drop: [ALL]`, `internal: true`, healthchecks) | Included | Included (+ `pids_limit` & CPU caps) | Included |
-| Ubuntu 24.04 VPS hardening script (UFW, SSH, fail2ban, 2 GB swap) & Pebble ACME test | — | [EP01 · Infrastructure Kit v1.1 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
-| `age`-encrypted PostgreSQL backups to Cloudflare R2 / S3 + daily `systemd` timer | — | [EP01 · Infrastructure Kit v1.1 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
-| Air-gapped PostgreSQL restore drill (`PASS`/`FAIL`) + **4 ops workflows** (watchdog, PII-safe error alerter, R2 freshness monitor, GitHub release digest — all with Sticky Notes) | — | [EP01 · Infrastructure Kit v1.1 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
-| **4 B2B lead enrichment workflows** (DNS/MX pre-gate, Apify MCP waterfall, 429 retry sub-workflow, Postgres DLQ one-click replay, hard daily spend circuit-breaker) | — | [EP02 · B2B Enrichment Kit v2 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
-| **Hybrid `pgvector` RAG support stack** (6-table RRF SQL, 5 Slack HITL & cited-reply workflows, 20-case eval harness) | — | [EP03 · AI Support RAG Kit v3 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
+| Ubuntu 24.04 VPS hardening script (UFW, SSH, fail2ban, 2 GB swap) & Pebble ACME test | — | [EP01 · Infrastructure Kit v1.2 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
+| `age`-encrypted PostgreSQL backups to Cloudflare R2 / S3 + daily `systemd` timer | — | [EP01 · Infrastructure Kit v1.2 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
+| Air-gapped PostgreSQL restore drill (`PASS`/`FAIL`) + **4 ops workflows** (watchdog, PII-safe error alerter, R2 freshness monitor, GitHub release digest — all with Sticky Notes) | — | [EP01 · Infrastructure Kit v1.2 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
+| **4 B2B lead enrichment workflows** (DNS/MX pre-gate, Apify MCP waterfall, 429 retry sub-workflow, Postgres DLQ one-click replay, hard daily spend circuit-breaker) | — | [EP02 · B2B Enrichment Kit v2.1 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
+| **Hybrid `pgvector` RAG support stack** (6-table RRF SQL, 5 Slack HITL & cited-reply workflows, 20-case eval harness) | — | [EP03 · AI Support RAG Kit v3.1 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
 
 One-time purchase via Polar.sh (Merchant of Record · **14-day no-questions-asked money-back guarantee** · zero recurring fees). Inspect full archive contents and compare tiers at [stackblueprint.oriancy.com/#kits](https://stackblueprint.oriancy.com/?s=gh-starter#kits):
 
 - [Compare All Kits & Archive Contents (`#kits`)](https://stackblueprint.oriancy.com/?s=gh-starter#kits)
-- [Direct Checkout — EP01 Infrastructure Kit v1.1 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep01?s=gh-starter)
-- [Direct Checkout — EP02 B2B Enrichment Kit v2 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep02?s=gh-starter)
-- [Direct Checkout — EP03 AI Support & pgvector RAG Kit v3 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep03?s=gh-starter)
-- [**Direct Checkout — All-Access Bundle (All 3 Kits) — `$79.20` Founding (-20%, first 25 · `$99` regular, Save `$48`)**](https://stackblueprint.oriancy.com/go/bundle?s=gh-starter&discount_code=FOUNDING)
+- [Direct Checkout — EP01 Infrastructure Kit v1.2 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep01?s=gh-starter)
+- [Direct Checkout — EP02 B2B Enrichment Kit v2.1 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep02?s=gh-starter)
+- [Direct Checkout — EP03 AI Support & pgvector RAG Kit v3.1 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep03?s=gh-starter)
+- [**Direct Checkout — All-Access Bundle v1.1 (All 3 Kits) — `$79.20` Founding (-20%, first 25 · `$99` regular, Save `$48`)**](https://stackblueprint.oriancy.com/go/bundle?s=gh-starter&discount_code=FOUNDING)
 
 ---
 
