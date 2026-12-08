@@ -7,9 +7,56 @@
 
 Hardened, minimal **Docker Compose** starter for self-hosted **n8n** in Queue Mode with **PostgreSQL 17**, **Redis 7**, and **Caddy 2** automatic HTTPS — built to eliminate the three silent failures most tutorials ship (SQLite locks, exposed Docker/UFW ports, and unpinned `:latest` breaks).
 
-> **Need Production Monitoring, Automated R2 Backups &amp; 13 Hardened Workflows?**
-> Upgrade to the **[StackBlueprint Production Kit ($49 one-time)](https://stackblueprint.oriancy.com/go/kit-ep01?s=github-top)** or the **[All-Access Bundle — All 3 Kits ($99 · Save $48)](https://stackblueprint.oriancy.com/go/bundle?s=github-top)** (14-day Polar.sh guarantee, zero recurring fees).
-> Planning your VPS? Size RAM, vCPU &amp; 12-month savings vs Zapier/Make/n8n Cloud in our **[Free n8n Cost &amp; VPS RAM Calculator →](https://stackblueprint.oriancy.com/calculator.html?s=github-top)**
+| Tier | Price | What You Get | Action |
+|---|---|---|---|
+| **Free MIT Starter** (This Repo) | **$0** (MIT) | Hardened Compose (`read_only`, `cap_drop: [ALL]`, `internal: true`), Caddy Auto-HTTPS, `3.4.4` pinned + `3.4.5` checklist | `git clone` below |
+| **Production Kit v1.1** (EP01) | **$49** one-time | Everything in Starter + Ubuntu 24.04 hardening, `age`-encrypted Cloudflare R2 backups (`systemd`), air-gapped restore drill (`PASS`/`FAIL`) & **4 ops workflows** | **[Inspect & Get Kit v1.1 ($49) →](https://stackblueprint.oriancy.com/?s=gh-starter#kits)** |
+| **All-Access 3-Kit Bundle** *(Founding -20%)* | ~~$147~~ **$99** → **$79.20** *(first 25 · auto-applied)* | **Save $48** + Founding -20%: EP01 Infra v1.1 + EP02 B2B Enrichment v2 (DLQ + budget cap) + EP03 `pgvector` RAG Support v3 (**13 workflows** w/ Sticky Notes) | **[Get All-Access Bundle ($79.20 Founding) →](https://stackblueprint.oriancy.com/go/bundle?s=gh-starter&discount_code=FOUNDING)** |
+
+> **14-day no-questions-asked money-back guarantee** via Polar.sh (Merchant of Record · instant VAT/Sales Tax invoice · instant ZIP download · zero recurring fees).
+> Planning your VPS? Size RAM, vCPU &amp; 12-month savings vs Zapier/Make/n8n Cloud in our **[Free n8n Cost &amp; VPS RAM Calculator →](https://stackblueprint.oriancy.com/calculator.html?s=gh-starter)**
+
+<details>
+<summary><strong>Sample Output Preview — Real Kit v1.1 Deliverables (0 email required: <code>restore-drill.sh PASS</code>, hardened queue Compose &amp; <code>3.4.4 → 3.4.5</code> upgrade checklist)</strong></summary>
+
+```bash
+# 1. scripts/03-restore-drill.sh (air-gapped PostgreSQL 17 verification — real CI output)
+$ npm run validate && ./scripts/03-restore-drill.sh
+PASS Bash syntax
+PASS Compose YAML (hardened non-root, read_only, cap_drop: ALL, internal: true)
+PASS Image pins (compose defaults = .env.example, zero :latest)
+PASS n8n workflow JSON, Sticky Notes & connections (13/13 valid)
+[restore-drill] Decrypted latest .dump.age via age identity key -> restored into disposable postgres:17-alpine
+[restore-drill] Verified schema + row counts (workflow_entity, credentials_entity, execution_entity) -> PASS
+```
+
+```yaml
+# 2. Hardened queue Compose excerpt (n8n-production-kit-v1/docker-compose.yml — 195 lines)
+x-hardening: &hardening
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+x-n8n: &n8n
+  <<: *hardening
+  image: "${N8N_IMAGE:-docker.n8n.io/n8nio/n8n:3.4.4}"
+  user: "1000:1000"
+  pids_limit: 256
+  environment:
+    EXECUTIONS_MODE: queue
+    N8N_SECURE_COOKIE: "true"
+    N8N_RUNNERS_ENABLED: "true"
+  # postgres:17-alpine (70:70) & redis:7-alpine (999:999) attach only to internal: true (0 host ports)
+```
+
+```text
+# 3. Tested n8n 3.4.4 -> 3.4.5 upgrade checklist (included in README.md & workflows)
+[1] Run ./scripts/02-backup-r2.sh && verify N8N_ENCRYPTION_KEY offline backup
+[2] Pin N8N_IMAGE=docker.n8n.io/n8nio/n8n:3.4.5 in .env (both n8n & n8n-worker)
+[3] docker compose pull n8n n8n-worker && docker compose up -d
+[4] curl -fsS https://$N8N_DOMAIN/healthz/readiness -> {"status":"ok"}
+```
+
+</details>
 
 - **Zero exposed database or cache ports** — PostgreSQL 17 and Redis 7 run strictly on an isolated `internal: true` Docker network (immune to Docker's UFW bypass on `5432`/`6379`/`5678`).
 - **Pinned container tags** — `docker.n8n.io/n8nio/n8n:3.4.4`, `postgres:17-alpine`, `redis:7-alpine`, `caddy:2-alpine` (no `:latest`). Includes tested `3.4.4 → 3.4.5` upgrade checklist below.
@@ -115,13 +162,13 @@ This repository gives you a clean, hardened Docker Compose foundation under the 
 | **4 B2B lead enrichment workflows** (DNS/MX pre-gate, Apify MCP waterfall, 429 retry sub-workflow, Postgres DLQ one-click replay, hard daily spend circuit-breaker) | — | [EP02 · B2B Enrichment Kit v2 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
 | **Hybrid `pgvector` RAG support stack** (6-table RRF SQL, 5 Slack HITL & cited-reply workflows, 20-case eval harness) | — | [EP03 · AI Support RAG Kit v3 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
 
-One-time purchase via Polar.sh — zero recurring fees. Inspect full archive contents and compare tiers at [stackblueprint.oriancy.com/#kits](https://stackblueprint.oriancy.com/?s=github#kits):
+One-time purchase via Polar.sh (Merchant of Record · **14-day no-questions-asked money-back guarantee** · zero recurring fees). Inspect full archive contents and compare tiers at [stackblueprint.oriancy.com/#kits](https://stackblueprint.oriancy.com/?s=gh-starter#kits):
 
-- [Compare All Kits & Archive Contents (`#kits`)](https://stackblueprint.oriancy.com/?s=github#kits)
-- [Direct Checkout — EP01 Infrastructure Kit v1.1 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep01?s=github)
-- [Direct Checkout — EP02 B2B Enrichment Kit v2 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep02?s=github)
-- [Direct Checkout — EP03 AI Support & pgvector RAG Kit v3 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep03?s=github)
-- [**Direct Checkout — All-Access Bundle (All 3 Kits) — `$99` (Save `$48`)**](https://stackblueprint.oriancy.com/go/bundle?s=github)
+- [Compare All Kits & Archive Contents (`#kits`)](https://stackblueprint.oriancy.com/?s=gh-starter#kits)
+- [Direct Checkout — EP01 Infrastructure Kit v1.1 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep01?s=gh-starter)
+- [Direct Checkout — EP02 B2B Enrichment Kit v2 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep02?s=gh-starter)
+- [Direct Checkout — EP03 AI Support & pgvector RAG Kit v3 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep03?s=gh-starter)
+- [**Direct Checkout — All-Access Bundle (All 3 Kits) — `$79.20` Founding (-20%, first 25 · `$99` regular, Save `$48`)**](https://stackblueprint.oriancy.com/go/bundle?s=gh-starter&discount_code=FOUNDING)
 
 ---
 
