@@ -59,6 +59,7 @@ test('required starter files exist and no .env* file is tracked or present', asy
     '.github/FUNDING.yml',
     'SECURITY.md',
     'CONTRIBUTING.md',
+    'scripts/00-init-volumes.sh',
     'scripts/verify-starter.mjs',
   ]) {
     assert.ok(files.includes(required), `Missing required starter file: ${required}`);
@@ -102,8 +103,19 @@ test('docker-compose.yml pins all images and exposes zero database/cache/n8n hos
   assert.doesNotMatch(compose, /["']?(?:0\.0\.0\.0:)?6379:6379["']?/);
   assert.doesNotMatch(compose, /["']?(?:0\.0\.0\.0:)?5678:5678["']?/);
 
-  // Internal network is explicitly isolated
+  // Internal network is explicitly isolated; postgres & redis stay internal-only,
+  // while n8n and n8n-worker attach to [internal, edge] for outbound API egress with zero host ports.
   assert.match(compose, /networks:\n\s+internal:\n\s+internal:\s*true/);
+  for (const dbSvc of ['postgres', 'redis']) {
+    const block = services.get(dbSvc);
+    assert.match(block, /networks:\n\s+- internal\b/);
+    assert.doesNotMatch(block, /- edge\b/, `${dbSvc} must never attach to edge network`);
+  }
+  for (const appSvc of ['n8n', 'n8n-worker']) {
+    const block = services.get(appSvc);
+    assert.match(block, /networks:\n\s+- internal\n\s+- edge\b/, `${appSvc} must attach to [internal, edge] for outbound egress`);
+    assert.match(block, /N8N_BLOCK_ENV_ACCESS_IN_NODE:\s*\$\{N8N_BLOCK_ENV_ACCESS_IN_NODE:-false\}/);
+  }
 });
 
 test('every service enforces restart policy, healthcheck, non-root user, read_only, no-new-privileges, mem_limit, and log rotation', async () => {
@@ -136,6 +148,7 @@ test('Caddyfile enables automatic HTTPS and sets strict security headers', async
   const caddy = await readFile(path.join(ROOT, 'Caddyfile'), 'utf8');
 
   assert.match(caddy, /admin off/);
+  assert.match(caddy, /email\s+\{\$ACME_EMAIL/);
   assert.doesNotMatch(caddy, /auto_https\s+off/i, 'Automatic HTTPS must stay enabled');
   assert.doesNotMatch(caddy, /^\s*http:\/\//m, 'Cleartext HTTP site block is forbidden');
   assert.doesNotMatch(caddy, /tls_insecure_skip_verify/i, 'TLS verification must not be skipped');
@@ -165,6 +178,11 @@ test('repository contains zero hardcoded secrets, tokens, or private keys', asyn
         `Potential secret matched ${pattern} in ${rel}`,
       );
     }
+    const legacyHandle = ['sebastien', 'borne42'].join('');
+    assert.ok(
+      !content.toLowerCase().includes(legacyHandle),
+      `Legacy personal handle found in ${rel} — use oriancy`,
+    );
   }
 });
 

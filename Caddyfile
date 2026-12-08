@@ -1,5 +1,6 @@
 {
 	admin off
+	email {$ACME_EMAIL:ops@example.com}
 }
 
 {$N8N_DOMAIN:n8n.example.com} {

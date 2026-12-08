@@ -72,20 +72,21 @@ x-n8n: &n8n
 
 ```bash
 # 1. Clone the starter and create your local .env (ignored by git)
-git clone https://github.com/sebastienborne42/n8n-production-starter.git && cd n8n-production-starter
+git clone https://github.com/oriancy/n8n-production-starter.git && cd n8n-production-starter
 cp starter.env.example .env && chmod 600 .env
 
-# 2. Generate strong secrets and set your domain in .env
+# 2. Generate strong secrets and set your domain/email in .env
 sed -i "s|n8n.yourdomain.com|n8n.example.com|" .env
+sed -i "s|ops@yourdomain.com|ops@example.com|" .env
 sed -i "s|REPLACE_WITH_OPENSSL_RAND_HEX_24|$(openssl rand -hex 24)|" .env
 sed -i "s|REPLACE_WITH_OPENSSL_RAND_HEX_24|$(openssl rand -hex 24)|" .env
 sed -i "s|REPLACE_WITH_OPENSSL_RAND_HEX_32|$(openssl rand -hex 32)|" .env
 
-# 3. Validate config and start the stack
-docker compose config --quiet && docker compose up -d
+# 3. Initialize non-root volume ownership, validate config, and start the stack
+sudo ./scripts/00-init-volumes.sh && docker compose config --quiet && docker compose up -d
 ```
 
-> **Note on non-root named volumes:** On a fresh host, Docker initializes empty named volumes owned by `root`. Before the first `docker compose up -d` (or if Postgres/Redis logs a permission error on `/var/lib/postgresql/data` or `/data`), ensure the volume mount points match the container UIDs (`70:70` for `postgres`, `999:999` for `redis`, `1000:1000` for `n8n` and `caddy`).
+> **Note on non-root named volumes:** `scripts/00-init-volumes.sh` is idempotent and pre-creates every named volume with exact non-root UIDs (`70:70` for `postgres`, `999:999` for `redis`, `1000:1000` for `n8n` and `caddy`) so `read_only: true` containers boot cleanly with zero `Permission denied` errors on a fresh Docker host.
 
 Verify all local security invariants without Docker:
 
@@ -123,23 +124,23 @@ node --test scripts/verify-starter.mjs
 Internet (:80 / :443)
    │
    ▼
-[ Caddy 2 ]  ── edge network ──▶  [ n8n main :5678 ]
-                                         │
-                             internal: true network (no host ports)
-                             ┌───────────┼───────────┐
-                             ▼           ▼           ▼
-                      [ Postgres 17 ] [ Redis 7 ] [ n8n-worker ]
+[ Caddy 2 ] ── edge network (egress, 0 app ports) ──▶ [ n8n main :5678 ] + [ n8n-worker ]
+                                                                │
+                                                    internal: true (zero egress, 0 host ports)
+                                                      ┌─────────┴─────────┐
+                                                      ▼                   ▼
+                                               [ Postgres 17 ]       [ Redis 7 ]
 ```
 
-| Service | Image | Exposed Host Ports | Memory Limit | Role |
-|---|---|---|---|---|
-| `caddy` | `caddy:2-alpine` | `80`, `443` (TCP/UDP) | `128m` | Auto-TLS + security headers |
-| `n8n` | `docker.n8n.io/n8nio/n8n:3.4.4` | None | `1280m` | UI, webhooks & queue scheduler |
-| `n8n-worker` | `docker.n8n.io/n8nio/n8n:3.4.4` | None | `1024m` | BullMQ worker (`--concurrency=4`) |
-| `postgres` | `postgres:17-alpine` | None | `768m` | Primary n8n database |
-| `redis` | `redis:7-alpine` | None | `256m` | BullMQ queue (`noeviction`) |
+| Service | Image | Networks | Exposed Host Ports | Memory Limit | Role |
+|---|---|---|---|---|---|
+| `caddy` | `caddy:2-alpine` | `edge` | `80`, `443` (TCP/UDP) | `128m` | Auto-TLS + security headers |
+| `n8n` | `docker.n8n.io/n8nio/n8n:3.4.4` | `internal`, `edge` | None | `1280m` | UI, webhooks & queue scheduler |
+| `n8n-worker` | `docker.n8n.io/n8nio/n8n:3.4.4` | `internal`, `edge` | None | `1024m` | BullMQ worker (`--concurrency=4`, outbound API egress) |
+| `postgres` | `postgres:17-alpine` | `internal` (`internal: true`) | None | `768m` | Primary n8n database |
+| `redis` | `redis:7-alpine` | `internal` (`internal: true`) | None | `256m` | BullMQ queue (`--requirepass`, `noeviction`) |
 
-### Tested Upgrade Note (`n8n 3.4.4 → 3.4.5+`)
+### Tested Upgrade Note (`n8n 3.4.4 → 3.4.5 / 3.5.x+`)
 
 This starter pins `docker.n8n.io/n8nio/n8n:3.4.4` to match the EP01 video walkthrough. `n8n@3.4.5` shipped on `2026-12-07` — upgrade intentionally instead of using `:latest`:
 

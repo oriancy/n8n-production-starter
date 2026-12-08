@@ -1,13 +1,14 @@
 # Hardened Free Starter — Self-Hosted n8n + PostgreSQL 17 + Redis 7 + Caddy 2
-# License: MIT (https://github.com/sebastienborne42/n8n-production-starter)
+# License: MIT (https://github.com/oriancy/n8n-production-starter)
 #
 # Quickstart:
 #   1. cp starter.env.example .env && chmod 600 .env
-#   2. Populate N8N_DOMAIN, DB_POSTGRESDB_PASSWORD, REDIS_PASSWORD, N8N_ENCRYPTION_KEY in .env
-#   3. docker compose up -d
+#   2. Populate N8N_DOMAIN, ACME_EMAIL, DB_POSTGRESDB_PASSWORD, REDIS_PASSWORD, N8N_ENCRYPTION_KEY in .env
+#   3. sudo ./scripts/00-init-volumes.sh && docker compose up -d
 #
 # Security defaults:
-# - Zero database, cache, or n8n ports bound to the host (internal Docker network only).
+# - Zero database, cache, or n8n ports bound to the host (Postgres & Redis stay on internal: true only).
+# - n8n and n8n-worker attach to [internal, edge] for outbound API/webhook calls with zero published host ports.
 # - Only Caddy publishes 80/443 with automatic HTTPS and security headers.
 # - Pinned container tags, non-root users, read-only rootfs, no-new-privileges, memory caps, and JSON log rotation.
 
@@ -64,7 +65,7 @@ services:
     command:
       - sh
       - -c
-      - exec redis-server --appendonly yes --maxmemory 160mb --maxmemory-policy noeviction --requirepass "$REDIS_PASSWORD"
+      - exec redis-server --appendonly yes --maxmemory 160mb --maxmemory-policy noeviction --requirepass "$$REDIS_PASSWORD"
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
     volumes:
@@ -74,7 +75,7 @@ services:
     networks:
       - internal
     healthcheck:
-      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -118,6 +119,9 @@ services:
       N8N_RUNNERS_ENABLED: "true"
       N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
       N8N_SECURE_COOKIE: "true"
+      # Security note (n8n 2.x/3.x): false enables dedicated $env.* workflow settings on a mono-tenant VPS.
+      # Keep only dedicated workflow env vars on this stack; set "true" if all settings use native n8n Credentials.
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: ${N8N_BLOCK_ENV_ACCESS_IN_NODE:-false}
       EXECUTIONS_DATA_PRUNE: "true"
       EXECUTIONS_DATA_MAX_AGE: "168"
       NODE_OPTIONS: "--max-old-space-size=896"
@@ -134,7 +138,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz || exit 1"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5678/healthz/readiness').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -179,6 +183,8 @@ services:
       N8N_RUNNERS_ENABLED: "true"
       N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
       N8N_SECURE_COOKIE: "true"
+      # Security note (n8n 2.x/3.x): false enables dedicated $env.* workflow settings on a mono-tenant VPS.
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: ${N8N_BLOCK_ENV_ACCESS_IN_NODE:-false}
       EXECUTIONS_DATA_PRUNE: "true"
       EXECUTIONS_DATA_MAX_AGE: "168"
       NODE_OPTIONS: "--max-old-space-size=896"
@@ -189,6 +195,7 @@ services:
       - /tmp
     networks:
       - internal
+      - edge
     depends_on:
       postgres:
         condition: service_healthy
@@ -197,7 +204,7 @@ services:
       n8n:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz || exit 1"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5678/healthz/readiness').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -226,6 +233,7 @@ services:
       - "443:443/udp"
     environment:
       N8N_DOMAIN: ${N8N_DOMAIN:?Set N8N_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:-ops@example.com}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
