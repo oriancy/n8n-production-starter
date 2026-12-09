@@ -7,14 +7,26 @@
 
 Hardened, minimal **Docker Compose** starter for self-hosted **n8n** in Queue Mode with **PostgreSQL 17**, **Redis 7**, and **Caddy 2** automatic HTTPS — built to eliminate the three silent failures most tutorials ship (SQLite locks, exposed Docker/UFW ports, and unpinned `:latest` breaks).
 
-| Tier | Price | What You Get | Action |
-|---|---|---|---|
-| **Free MIT Starter** (This Repo) | **$0** (MIT) | Hardened Compose (`read_only`, `cap_drop: [ALL]`, `internal: true`), Caddy Auto-HTTPS, `3.4.4` pinned + `3.4.5` checklist | `git clone` below |
-| **Production Kit v1.2** (EP01) | **$49** one-time | Everything in Starter + Ubuntu 24.04 hardening, `age`-encrypted Cloudflare R2 backups (`systemd`), air-gapped restore drill (`PASS`/`FAIL`) & **4 ops workflows** | **[Inspect & Get Kit v1.2 ($49) →](https://stackblueprint.oriancy.com/?s=gh-starter#kits)** |
-| **All-Access 3-Kit Bundle v1.1** *(Founding -20%)* | ~~$147~~ **$99** → **$79.20** *(first 25 · auto-applied)* | **Save $48** + Founding -20%: EP01 Infra v1.2 + EP02 B2B Enrichment v2.1 (DLQ + budget cap) + EP03 `pgvector` RAG Support v3.1 (**13 workflows** w/ Sticky Notes) | **[Get All-Access Bundle v1.1 ($79.20 Founding) →](https://stackblueprint.oriancy.com/go/bundle?s=gh-starter&discount_code=FOUNDING)** |
+> **[Free n8n Cost & VPS RAM Calculator](https://stackblueprint.oriancy.com/calculator.html?s=gh-starter)** · **[Free Compose Generator](https://stackblueprint.oriancy.com/compose-generator.html?s=gh-starter)** · **[Production Readiness Check](https://stackblueprint.oriancy.com/readiness-check.html?s=gh-starter)** · **[Compare Free Starter vs. Pro Kits](https://stackblueprint.oriancy.com/?s=gh-starter#kits)**
 
-> **14-day no-questions-asked money-back guarantee** via Polar.sh (Merchant of Record · instant VAT/Sales Tax invoice · instant ZIP download · zero recurring fees).
-> Planning your VPS? Size RAM, vCPU &amp; 12-month savings vs Zapier/Make/n8n Cloud in our **[Free n8n Cost &amp; VPS RAM Calculator →](https://stackblueprint.oriancy.com/calculator.html?s=gh-starter)**
+---
+
+## Free (MIT Open Source) vs. Pro / Production Kits (One-Time License, Zero Subscription)
+
+This repository is MIT-licensed and provides a complete hardened Docker Compose foundation for self-hosted n8n in Queue Mode. Optional **StackBlueprint Production Kits** add automated encrypted R2/S3 backups, tested restore drills, Ubuntu VPS hardening scripts, and production workflow systems under a one-time license (no recurring subscription).
+
+| Capability | Free Starter (MIT · `$0`) | Individual Kit (`$49` one-time) | All-Access 3-Kit Bundle (`$99` one-time) |
+|---|:---:|:---:|:---:|
+| Hardened Compose (`read_only`, `cap_drop: [ALL]`, `internal: true`), Caddy Auto-HTTPS, `3.4.4` pin + `3.4.5` upgrade checklist | Included | Included (+ `pids_limit` & CPU caps) | Included |
+| Ubuntu 24.04 VPS hardening script (UFW, SSH, fail2ban, swap) & Pebble ACME test | — | EP01 Infra Kit v1.2 | Included |
+| `age`-encrypted PostgreSQL backups to Cloudflare R2 / S3 (`systemd` timer) + air-gapped restore drill (`PASS`/`FAIL`) + **4 ops workflows** | — | EP01 Infra Kit v1.2 | Included |
+| **4 B2B lead enrichment workflows** (DNS/MX pre-gate, Apify MCP waterfall, 429 retry, Postgres DLQ replay, daily spend circuit-breaker) | — | EP02 Enrichment Kit v2.1 | Included |
+| **Hybrid `pgvector` RAG support stack** (6-table RRF SQL, 5 Slack HITL & cited-reply workflows, 20-case eval harness) | — | EP03 Support RAG Kit v3.1 | Included |
+| Total workflows & archive license | Compose foundation (MIT) | 4–5 workflows per kit | All 3 kits (`13` workflows · save `$48`) |
+
+- **Free browser tools (0 signup):** [n8n Cost & VPS RAM Calculator](https://stackblueprint.oriancy.com/calculator.html?s=gh-starter) · [Compose Generator](https://stackblueprint.oriancy.com/compose-generator.html?s=gh-starter) · [Readiness Check](https://stackblueprint.oriancy.com/readiness-check.html?s=gh-starter)
+- **Full kit contents & licensing (`$49` per kit / `$99` All-Access Bundle, one-time):** [stackblueprint.oriancy.com/#kits](https://stackblueprint.oriancy.com/?s=gh-starter#kits)
+- **Billing terms:** One-time purchase via Polar.sh (Merchant of Record, VAT/Sales Tax invoice, instant ZIP download, 14-day refund policy, zero recurring fees).
 
 <details>
 <summary><strong>Sample Output Preview — Real Kit v1.2 Deliverables (0 email required: <code>restore-drill.sh PASS</code>, hardened queue Compose &amp; <code>3.4.4 → 3.4.5</code> upgrade checklist)</strong></summary>
@@ -151,26 +163,9 @@ This starter pins `docker.n8n.io/n8nio/n8n:3.4.4` to match the EP01 video walkth
 
 ---
 
-## Free Starter (MIT) vs Production Blueprint Kits (`$49` / `$99`)
+## Production Blueprint Kits Reference
 
-This repository gives you a clean, hardened Docker Compose foundation under the MIT license. If you want automated encrypted off-site backups, tested disaster recovery drills, Ubuntu VPS hardening scripts, or complete production n8n workflow systems with on-canvas Sticky Notes, the **StackBlueprint Production Kits** build directly on top of this stack:
-
-| Capability | Free Starter (This Repo · MIT) | Individual Kits (`$49` one-time) | All-Access Bundle (`$99` · Save `$48`) |
-|---|---|---|---|
-| Hardened Compose (`read_only`, `cap_drop: [ALL]`, `internal: true`, healthchecks) | Included | Included (+ `pids_limit` & CPU caps) | Included |
-| Ubuntu 24.04 VPS hardening script (UFW, SSH, fail2ban, 2 GB swap) & Pebble ACME test | — | [EP01 · Infrastructure Kit v1.2 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
-| `age`-encrypted PostgreSQL backups to Cloudflare R2 / S3 + daily `systemd` timer | — | [EP01 · Infrastructure Kit v1.2 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
-| Air-gapped PostgreSQL restore drill (`PASS`/`FAIL`) + **4 ops workflows** (watchdog, PII-safe error alerter, R2 freshness monitor, GitHub release digest — all with Sticky Notes) | — | [EP01 · Infrastructure Kit v1.2 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
-| **4 B2B lead enrichment workflows** (DNS/MX pre-gate, Apify MCP waterfall, 429 retry sub-workflow, Postgres DLQ one-click replay, hard daily spend circuit-breaker) | — | [EP02 · B2B Enrichment Kit v2.1 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
-| **Hybrid `pgvector` RAG support stack** (6-table RRF SQL, 5 Slack HITL & cited-reply workflows, 20-case eval harness) | — | [EP03 · AI Support RAG Kit v3.1 (`$49`)](https://stackblueprint.oriancy.com/?s=github#kits) | [All-Access Bundle v1.1 (`$99`)](https://stackblueprint.oriancy.com/?s=github#kits) |
-
-One-time purchase via Polar.sh (Merchant of Record · **14-day no-questions-asked money-back guarantee** · zero recurring fees). Inspect full archive contents and compare tiers at [stackblueprint.oriancy.com/#kits](https://stackblueprint.oriancy.com/?s=gh-starter#kits):
-
-- [Compare All Kits & Archive Contents (`#kits`)](https://stackblueprint.oriancy.com/?s=gh-starter#kits)
-- [Direct Checkout — EP01 Infrastructure Kit v1.2 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep01?s=gh-starter)
-- [Direct Checkout — EP02 B2B Enrichment Kit v2.1 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep02?s=gh-starter)
-- [Direct Checkout — EP03 AI Support & pgvector RAG Kit v3.1 (`$49`)](https://stackblueprint.oriancy.com/go/kit-ep03?s=gh-starter)
-- [**Direct Checkout — All-Access Bundle v1.1 (All 3 Kits) — `$79.20` Founding (-20%, first 25 · `$99` regular, Save `$48`)**](https://stackblueprint.oriancy.com/go/bundle?s=gh-starter&discount_code=FOUNDING)
+See the comparison table above or inspect full archive manifests, workflow inventories, and one-time licensing (`$49` individual kits / `$99` All-Access 3-Kit Bundle, zero subscription) at [stackblueprint.oriancy.com/#kits](https://stackblueprint.oriancy.com/?s=gh-starter#kits).
 
 ---
 
