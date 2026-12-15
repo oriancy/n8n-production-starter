@@ -7,7 +7,7 @@
 
 Hardened, minimal **Docker Compose** starter for self-hosted **n8n** in Queue Mode with **PostgreSQL 17**, **Redis 7**, and **Caddy 2** automatic HTTPS — built to eliminate the three silent failures most tutorials ship (SQLite locks, exposed Docker/UFW ports, and unpinned `:latest` breaks).
 
-> **[Free n8n Cost & VPS RAM Calculator](https://stackblueprint.oriancy.com/calculator.html?s=gh-starter)** · **[Free Compose Generator](https://stackblueprint.oriancy.com/compose-generator.html?s=gh-starter)** · **[Production Readiness Check](https://stackblueprint.oriancy.com/readiness-check.html?s=gh-starter)** · **[Compare Free Starter vs. Pro Kits](https://stackblueprint.oriancy.com/?s=gh-starter#kits)**
+> **[Free n8n Cost & VPS RAM Calculator](https://stackblueprint.oriancy.com/calculator.html?s=gh-starter)** · **[Clay vs Apify/Instantly Calculator](https://stackblueprint.oriancy.com/outbound-enrichment-cost-calculator-2026.html?s=gh-starter)** · **[MCP Hosting (Railway vs VPS)](https://stackblueprint.oriancy.com/mcp-hosting-cost-calculator-2026.html?s=gh-starter)** · **[HubSpot Starter vs Pro Sync](https://stackblueprint.oriancy.com/n8n-hubspot-crm-sync-calculator-2026.html?s=gh-starter)** · **[Production Stack Hub](https://stackblueprint.oriancy.com/stack.html?s=gh-starter)**
 
 ---
 
