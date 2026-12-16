@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f6feb.svg)](./LICENSE)
 [![n8n Pinned](https://img.shields.io/badge/n8n-3.4.4%20(3.4.5%20ready)-ea4b71.svg)](https://github.com/n8n-io/n8n/releases)
 [![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17--alpine-336791.svg)](https://www.postgresql.org/)
-[![StackGuard Audited](https://img.shields.io/badge/StackGuard-0%20findings-16a34a.svg)](https://stackguard.oriancy.com/n8n-workflow-security-audit.html)
+[![StackGuard Audited](https://stackguard.oriancy.com/badge.svg)](https://stackguard.oriancy.com/n8n-workflow-security-audit.html)
 
 Hardened, minimal **Docker Compose** starter for self-hosted **n8n** in Queue Mode with **PostgreSQL 17**, **Redis 7**, and **Caddy 2** automatic HTTPS — built to eliminate the three silent failures most tutorials ship (SQLite locks, exposed Docker/UFW ports, and unpinned `:latest` breaks).
 
